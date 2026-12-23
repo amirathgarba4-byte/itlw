@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italawa</title>
 <meta name="claude:search" content="Italawa (ITLW) online store prototype: camouflage streetwear brand with tanks, crop tops and caps. Layout with new arrivals, shop, shop the look, wishlist, cart, checkout, English by default with French option. Includes a French-language admin area to add products from the photo gallery with price, sizes and stock.">
@@ -13,6 +13,11 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Jost,system-ui,sans-serif}
 h1,h2,h3{margin:0;font-weight:500}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--rg);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:1000}
+.skip-link:focus{left:16px;top:16px;width:auto;height:auto;padding:10px 14px;background:var(--ink);color:var(--bg);border-radius:6px;outline:2px solid var(--rg)}
+body.modal-open{overflow:hidden}
+.pan{outline:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 body[data-v=a] .cl,body[data-v=c] #adm{display:none}
 .top{background:var(--ink);color:var(--bg);font-size:12px;letter-spacing:.08em;text-align:right;padding:7px 5vw}.top a{cursor:pointer;margin-left:16px;opacity:.6}.top a.on{opacity:1;text-decoration:underline}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 5vw;height:64px}
@@ -120,7 +125,7 @@ footer{background:linear-gradient(rgba(10,10,6,.66),rgba(10,10,6,.66)),var(--cam
 .slogan span{color:#cfccc0;font:600 11px Inter,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 @media(min-width:761px){.slogan{padding:12px}.slogan span{font-size:13px}}
 #cur{float:left;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:4px;font-size:12px;padding:1px 4px}#cur option{color:#000;background:#fff}
-#adm [hidden]{display:none}#adm #n{margin-top:8px}
+[hidden]{display:none!important}#adm #n{margin-top:8px}
 .slogan{margin-block:clamp(64px,9vw,96px) clamp(12px,3vw,40px)}
 .curp{font:500 11px Inter,Arial,sans-serif;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 4px;margin-left:8px;vertical-align:middle;cursor:pointer}.curp option{color:#000;background:#fff}
 @media(max-width:560px){.pr .curp{display:block;margin:6px 0 0}}
@@ -132,6 +137,16 @@ footer{background:linear-gradient(rgba(10,10,6,.66),rgba(10,10,6,.66)),var(--cam
 .telf{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px}.telf select,.telf input{width:100%;min-width:0}select#oa{width:100%;min-width:0}
 .rm{background:none;border:0;padding:4px 0;font-size:12px;text-decoration:underline;color:var(--mut);cursor:pointer}
 a.pay{text-decoration:none}
+
+/* Small-screen layout safeguards */
+img,video,svg{max-width:100%}input,select,textarea{max-width:100%;min-width:0} .mx,.fg,.fc,.st,.ar{min-width:0}
+.pan.m{width:min(900px,calc(100vw - 20px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto}
+@media(max-width:420px){
+ header{padding-left:8px;padding-right:8px}.logo{max-width:34vw;overflow:hidden;text-overflow:ellipsis}.ic button{padding-left:3px;padding-right:3px}
+ .pan{padding:18px}.pan.r{width:100vw}.mx{gap:16px}.telf{grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+ footer{padding:38px 16px 22px}footer .fc{grid-template-columns:minmax(0,1fr);gap:22px}footer .fc>div{grid-column:1/-1}
+ .cats{gap:10px}.grid{gap:20px 8px}.pc h3{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body data-v="c">
@@ -143,6 +158,7 @@ a.pay{text-decoration:none}
 
 <div class="intro cl" id="intro" role="dialog" aria-label="Italawa"><h1 aria-label="ITALAWA"><span aria-hidden="true" style="--i:0">I</span><span aria-hidden="true" style="--i:1">T</span><span aria-hidden="true" style="--i:2">A</span><span aria-hidden="true" style="--i:3">L</span><span aria-hidden="true" style="--i:4">A</span><span aria-hidden="true" style="--i:5">W</span><span aria-hidden="true" style="--i:6">A</span></h1><button id="go" data-t="Enter|Entrer"></button></div>
 <div class="cl">
+<a class="skip-link" href="#shop">Aller au contenu</a>
 <div class="top"><a data-g="en">English</a><a data-g="fr">Français</a></div>
 <header>
   <button id="mb" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -182,16 +198,17 @@ a.pay{text-decoration:none}
 
 <footer><div class="fc">
   <div><div class="lg">ITALAWA</div><p style="margin-top:10px" data-t="We are out.|We are out."></p><p class="soc"><a href="https://www.instagram.com/italawaaa" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/message/TFTCTYDLSHEBI1" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@italawaaa" target="_blank" rel="noopener">TikTok</a></p></div>
-  <div><h4 data-t="Menu|Menu"></h4><a href="#new" data-t="New arrivals|Nouveautés"></a><a href="#shop" data-t="Shop|Boutique"></a><a href="#admin">Administration</a></div>
+  <div><h4 data-t="Menu|Menu"></h4><a href="#new" data-t="New arrivals|Nouveautés"></a><a href="#shop" data-t="Shop|Boutique"></a></div>
   <div><h4 data-t="Information|Informations"></h4><a data-l="Shipping and returns|Livraison et retours"></a><a data-l="Terms of sale|Conditions de vente"></a><a data-l="Privacy policy|Confidentialité"></a><a data-t="Cookie settings|Gérer les cookies" onclick="ask()"></a><a data-t="Cookie policy|Politique de cookies" onclick="legal(3)"></a><a data-t="Legal notice|Mentions légales" onclick="legal(4)"></a></div>
   </div>
   <div class="cp">© 2026 Italawa · Mobile Money · Visa · Mastercard</div></footer>
 </div>
 
 <main id="adm"></main>
-<div class="ov" id="ov"><div class="pan" id="pn"></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Fen?tre" aria-hidden="true"><div class="pan" id="pn" tabindex="-1"></div></div>
 <button class="snd cl" id="sb" aria-pressed="false" aria-label="Play sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
-<div class="toast" id="ts"></div>
+<button id="toTop" aria-label="Retour en haut" style="position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:1px solid #d8d2c2;border-radius:999px;background:rgba(250,248,243,.96);color:#1a2a22;display:none;align-items:center;justify-content:center;z-index:55;box-shadow:0 8px 20px rgba(20,30,24,.10);cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toast" id="ts" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="sp" id="sp" aria-hidden="true"><div><span style="--i:0">I</span><span style="--i:1">T</span><span style="--i:2">A</span><span style="--i:3">L</span><span style="--i:4">A</span><span style="--i:5">W</span><span style="--i:6">A</span></div></div>
 <div class="ck cl" id="cb" role="dialog" aria-label="Cookies" hidden><p data-t="We use cookies to keep your cart and, if you accept, to remember your language and wishlist. No advertising or tracking.|Nous utilisons des cookies pour garder ton panier et, si tu acceptes, retenir ta langue et ta wishlist. Aucune publicité ni suivi."></p><div><button class="btn" data-t="Accept|Accepter" onclick="consent('all')"></button><button class="btn o" data-t="Refuse|Refuser" onclick="consent('min')"></button></div></div>
 
@@ -226,13 +243,13 @@ function cn(k){return CAT[k][lang=='en'?0:1]}
 function vis(){return P.filter(function(p){return p.vis!==false})}
 function bd(p){return p.st<1?L('Sold out','Épuisé'):p.st<4?L('Almost Sold Out','Bientôt épuisé'):p.pp?L('Sale','Promo'):p.sec=='n'?L('New','Nouveau'):''}
 function dsc(p){return(lang=='en'?p.d||p.df:p.df||p.d)||''}
-function img(p,i){return p.img&&p.img[i||0]?'<img src="'+p.img[i||0]+'" alt="'+p.n+'">':'<svg viewBox="0 0 100 100"><use href="#'+p.c+'"/></svg>'}
+function img(p,i){return p.img&&p.img[i||0]?'<img src="'+p.img[i||0]+'" alt="'+p.n+'" loading="lazy" decoding="async">':'<svg viewBox="0 0 100 100"><use href="#'+p.c+'"/></svg>'}
 function art(p,i){var b=bd(p);return(b?'<span class="tag">'+b+'</span>':'')+img(p,i)}
 function px(n){return'<span data-m="'+n+'">'+M(n)+'</span>'}
 function cs(){return'<select class="curp" aria-label="'+L('Currency','Devise')+'" onchange="setCur(this.value)">'+[['XOF','FCFA'],['EUR','EUR'],['USD','USD'],['NGN','NGN']].map(function(c){return'<option value="'+c[0]+'"'+(cur==c[0]?' selected':'')+'>'+c[1]+'</option>'}).join('')+'</select>'}
 function setCur(v){cur=v;if(prefsOk())try{localStorage.setItem('itlwD',v)}catch(e){}
  document.querySelectorAll('[data-m]').forEach(function(e){e.textContent=M(+e.dataset.m)});document.querySelectorAll('.curp').forEach(function(e){e.value=v})}
-function card(p){var w=W.indexOf(p.id)>-1;return'<div class="pc"><div class="art" onclick="openP('+p.id+')">'+art(p)+'</div><button class="hb'+(w?' on':'')+'" aria-label="Wishlist" onclick="wl('+p.id+')"><svg viewBox="0 0 24 24"><use href="#hr"/></svg></button><button class="qv" onclick="openP('+p.id+')">'+L('Quick view','Aperçu rapide')+'</button><h3>'+p.n+'</h3><div class="pr"><b style="font-weight:500">'+px(p.pp||p.p)+'</b>'+(p.pp?'<s>'+px(p.p)+'</s>':'')+cs()+'</div></div>'}
+function card(p){var w=W.indexOf(p.id)>-1;return'<div class="pc"><div class="art" role="button" tabindex="0" aria-label="Voir '+p.n+'" onclick="openP('+p.id+')" onkeydown="var k=event.keyCode||0;if(k===13||k===32){event.preventDefault();openP('+p.id+')}">'+art(p)+'</div><button class="hb'+(w?' on':'')+'" aria-label="Wishlist" onclick="wl('+p.id+')"><svg viewBox="0 0 24 24"><use href="#hr"/></svg></button><button class="qv" onclick="openP('+p.id+')">'+L('Quick view','Aperçu rapide')+'</button><h3>'+p.n+'</h3><div class="pr"><b style="font-weight:500">'+px(p.pp||p.p)+'</b>'+(p.pp?'<s>'+px(p.p)+'</s>':'')+cs()+'</div></div>'}
 function shop(){var all=vis(),nw=all.filter(function(p){return p.sec=='n'}),v=all.filter(function(p){return p.sec!='n'});
  $('#ct').innerHTML=Object.keys(CAT).map(function(k){return'<button class="cat" onclick="FC=\''+k+'\';shop();$(\'#shop\').scrollIntoView()"><div></div>'+cn(k)+'</button>'}).join('');
  $('#dm').innerHTML=Object.keys(CAT).map(function(k){return'<a href="#shop" onclick="FC=\''+k+'\';shop()">'+cn(k)+'</a>'}).join('');
@@ -250,11 +267,14 @@ function lk(){if(!$('#look'))return;var it=Object.keys(CAT).map(function(k){retu
 function addLook(){splash();LK.forEach(function(p){var s=$('#ls'+p.id);put(p.id,(p.col||[])[0]||'',s?s.value:'')});toast(L('Look added to cart','Look ajouté au panier'));cartV()}
 function wl(id){var i=W.indexOf(id);if(i>-1)W.splice(i,1);else W.push(id);sv('itlwW4',W);shop()}
 function wn(){$('#wn').textContent=W.length;$('#cn').textContent=cart.reduce(function(a,i){return a+i.q},0)}
-function lay(h,c){$('#pn').className='pan '+c;$('#pn').innerHTML='<button class="x" aria-label="Close" onclick="cl()">×</button>'+h;$('#ov').classList.add('on')}
-function cl(){$('#ov').classList.remove('on')}
-function openP(id,ci,si,im){var p=pid(id),c=p.col||[],z=p.sz||[];sel={id:id,ci:ci||0,si:si||0,im:im||0};
+var _lastFocus=null;
+function lay(h,c){_lastFocus=document.activeElement;$('#pn').className='pan '+c;$('#pn').innerHTML='<button class="x" id="dlgClose" aria-label="Fermer" onclick="cl()">&#10005;</button>'+h;var ov=$('#ov');ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');setTimeout(function(){var f=$('#dlgClose');if(f)f.focus()},30)}
+function cl(){var ov=$('#ov');ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(_lastFocus&&_lastFocus.focus){try{_lastFocus.focus()}catch(e){}}}
+document.addEventListener('keydown',function(e){var ov=$('#ov');if(!ov||!ov.classList.contains('on'))return;if(e.key==='Escape'||e.keyCode===27){e.preventDefault();cl();return;}if(e.key==='Tab'||e.keyCode===9){var f=ov.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');f=Array.prototype.filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null});if(!f.length){e.preventDefault();return;}var first=f[0],last=f[f.length-1];if(e.shiftKey){if(document.activeElement===first){e.preventDefault();last.focus();}}else{if(document.activeElement===last){e.preventDefault();first.focus();}}}});
+document.addEventListener('click',function(e){var ov=$('#ov');if(ov&&e.target===ov&&ov.classList.contains('on'))cl()});
+function openP(id,ci,si,im){var p=pid(id),c=p.col||[],z=p.sz||[];sel={id:id,ci:ci||0,si:si||0,im:im||0};var ov=$('#ov');if(ov)ov.setAttribute('aria-label',p.n);
  var rel=vis().filter(function(x){return x.c==p.c&&x.id!=id}).slice(0,3).map(card).join('');
- lay('<div class="mx"><div><div class="art" style="cursor:default">'+art(p,sel.im)+'</div>'+((p.img||[]).length>1?'<div class="th">'+p.img.map(function(u,i){return'<img src="'+u+'" alt="" onclick="openP('+id+','+sel.ci+','+sel.si+','+i+')">'}).join('')+'</div>':'')+'</div><div><h2 style="font-size:28px">'+p.n+'</h2><p style="font-size:18px;margin:8px 0"><b style="font-weight:500">'+px(p.pp||p.p)+'</b>'+(p.pp?' <s style="color:var(--mut)">'+px(p.p)+'</s>':'')+' '+cs()+'</p><p style="color:var(--mut);white-space:pre-line">'+dsc(p)+'</p>'+
+ lay('<div class="mx"><div><div class="art" style="cursor:default">'+art(p,sel.im)+'</div>'+((p.img||[]).length>1?'<div class="th">'+p.img.map(function(u,i){return'<img src="'+u+'" alt="'+p.n+' vue '+(i+1)+'" loading="lazy" decoding="async" onclick="openP('+id+','+sel.ci+','+sel.si+','+i+')">'}).join('')+'</div>':'')+'</div><div><h2 style="font-size:28px">'+p.n+'</h2><p style="font-size:18px;margin:8px 0"><b style="font-weight:500">'+px(p.pp||p.p)+'</b>'+(p.pp?' <s style="color:var(--mut)">'+px(p.p)+'</s>':'')+' '+cs()+'</p><p style="color:var(--mut);white-space:pre-line">'+dsc(p)+'</p>'+
  (c.length?'<div>'+L('Colour','Couleur')+': '+(lang=='en'?CE[c[sel.ci]]:c[sel.ci])+'</div><div class="opt">'+c.map(function(k,i){return'<button class="sw" aria-label="'+k+'" aria-pressed="'+(i==sel.ci)+'" style="background:'+CO[k]+'" onclick="openP('+id+','+i+','+sel.si+','+sel.im+')"></button>'}).join('')+'</div>':'')+
  (z.length?'<div>'+L('Size','Taille')+'</div><div class="opt">'+z.map(function(s,i){return'<button aria-pressed="'+(i==sel.si)+'" onclick="openP('+id+','+sel.ci+','+i+','+sel.im+')">'+s+'</button>'}).join('')+'</div>':'')+
  '<p style="font-size:13px;color:var(--mut)">'+(p.st<1?L('Sold out','Épuisé'):L('In stock: ','En stock : ')+p.st)+'</p><button class="btn" '+(p.st<1?'disabled':'onclick="addSel()"')+'>'+L('Add to cart','Ajouter au panier')+'</button><p><a class="lnk" style="cursor:pointer" onclick="share('+id+')">'+L('Share','Partager')+'</a></p></div></div>'+(rel?'<h3 style="margin:28px 0 12px">'+L('You may also like','À associer')+'</h3><div class="grid">'+rel+'</div>':''),'m')}
@@ -268,7 +288,7 @@ function copyShare(){function ok(){toast(L('Copied','Copié'))}
 function addSel(){splash();var p=pid(sel.id);put(p.id,(p.col||[])[sel.ci]||'',(p.sz||[])[sel.si]||'');toast(L('Added to cart','Ajouté au panier'));cartV()}
 function put(id,c,s){var p=pid(id),k=id+c+s,f=cart.filter(function(i){return i.k==k})[0];if(f){if(f.q<p.st)f.q++}else cart.push({k:k,id:id,c:c,s:s,q:1});sv('itlwC4',cart);wn()}
 function tot(){return cart.reduce(function(a,i){var p=pid(i.id);return a+(p?(p.pp||p.p)*i.q:0)},0)}
-function cartV(){cart=cart.filter(function(i){return pid(i.id)});sv('itlwC4',cart);wn();var h='<h2 style="margin-bottom:12px">'+L('Shopping cart','Panier')+'</h2>';
+function cartV(){cart=cart.filter(function(i){return pid(i.id)});sv('itlwC4',cart);wn();$('#ov').setAttribute('aria-label',L('Shopping cart','Panier'));var h='<h2 style="margin-bottom:12px">'+L('Shopping cart','Panier')+'</h2>';
  if(!cart.length){lay(h+'<p class="empty">'+L('Your cart is currently empty.','Ton panier est vide.')+'</p>','r');return}
  lay(h+cart.map(function(i,n){var p=pid(i.id);return'<div class="row"><span>'+p.n+'<br><small style="color:var(--mut)">'+i.c+' '+i.s+'</small><br><button type="button" class="rm" onclick="rm('+n+')">'+L('Remove','Supprimer')+'</button></span><span class="q"><button onclick="qt('+n+',-1)">−</button> '+i.q+' <button onclick="qt('+n+',1)">+</button></span><b style="font-weight:500">'+px((p.pp||p.p)*i.q)+'</b></div>'}).join('')+'<div class="row t"><span>'+L('Subtotal','Sous-total')+'</span><span>'+px(tot())+' '+cs()+'</span></div><button class="btn" onclick="co()">'+L('Check out','Commander')+'</button><p style="font-size:13px;color:var(--mut)">'+L('An account is required to order. Delivery fees are added at the next step.','Un compte est obligatoire pour commander. Les frais de livraison s’ajoutent à l’étape suivante.')+'</p>','r')}
 function rm(n){cart.splice(n,1);cartV();toast(L('Removed from cart','Retiré du panier'))}
@@ -338,7 +358,7 @@ function adm(){var h='<div class="tb"><h2>Administration</h2><a href="#top">Quit
  '<div class="full"><b style="font-size:14px;font-weight:500">Tailles disponibles</b><div class="chk" id="sz">'+SZ.map(function(z){return'<label><input type="checkbox" value="'+z+'"'+((p.sz||[]).indexOf(z)>-1?' checked':'')+'>'+z+'</label>'}).join('')+'</div></div>'+
  '<div class="full"><b style="font-size:14px;font-weight:500">Couleurs</b><div class="chk" id="co">'+Object.keys(CO).map(function(z){return'<label><input type="checkbox" value="'+z+'"'+((p.col||[]).indexOf(z)>-1?' checked':'')+'>'+z+'</label>'}).join('')+'</div></div>'+
  '<label class="full">Description en anglais<textarea id="d" rows="2">'+(p.d||'')+'</textarea></label><label class="full">Description en français<textarea id="df" rows="2">'+(p.df||'')+'</textarea></label><div class="full" style="display:flex;gap:10px"><button class="btn" style="width:auto">Enregistrer</button><button type="button" class="btn o" style="width:auto" onclick="ED=null;adm()">Annuler</button></div></form>';$('#adm').innerHTML=h;$('#p').oninput=function(){if($('#rd').checked)red()};pvw();return}
- else{h+='<p style="display:flex;gap:10px"><button class="btn" style="width:auto" onclick="ED={img:[],sz:[],col:[\'Camo\'],vis:true};adm()\">'+(TAB=='n'?'Ajouter une nouveauté':'Ajouter un article')+'</button></p>'+inSec(TAB).map(function(p){return'<div class="ar">'+(p.img&&p.img[0]?'<img src="'+p.img[0]+'" alt="">':'<i></i>')+'<div><b style="font-weight:500">'+p.n+'</b> · '+M(p.pp||p.p)+'<br><small>'+CAT[p.c][1]+' · stock '+p.st+' · '+(p.vis===false?'masqué':'visible')+'</small></div><span><button onclick="ED=pid('+p.id+');adm()">Modifier</button> <button onclick="dl('+p.id+')">Supprimer</button></span></div>'}).join('')}
+ else{h+='<p style="display:flex;gap:10px"><button class="btn" style="width:auto" onclick="ED={img:[],sz:[],col:[\'Camo\'],vis:true};adm()\">'+(TAB=='n'?'Ajouter une nouveauté':'Ajouter un article')+'</button></p>'+inSec(TAB).map(function(p){return'<div class="ar">'+(p.img&&p.img[0]?'<img src="'+p.img[0]+'" alt="'+p.n+'" loading="lazy" decoding="async">':'<i></i>')+'<div><b style="font-weight:500">'+p.n+'</b> · '+M(p.pp||p.p)+'<br><small>'+CAT[p.c][1]+' · stock '+p.st+' · '+(p.vis===false?'masqué':'visible')+'</small></div><span><button onclick="ED=pid('+p.id+');adm()">Modifier</button> <button onclick="dl('+p.id+')">Supprimer</button></span></div>'}).join('')}
  $('#adm').innerHTML=h}
 function ap(){try{return JSON.parse(localStorage.getItem('itlwAP4'))}catch(e){return null}}
 function okAdm(v){var a=ap();return a?hash(a.salt+v).then(function(h){return h==a.hash}):Promise.resolve(v=='italawa2026')}
@@ -351,7 +371,7 @@ function strong(v){return v.length<=64&&TESTS.every(function(t){return t[0].test
 function RL(fr){return'<ul class="rl">'+TESTS.map(function(t){return'<li>'+(fr?t[2]:L(t[1],t[2]))+'</li>'}).join('')+'</ul>'}
 function rules(v){document.querySelectorAll('.rl li').forEach(function(li,i){li.classList.toggle('ok',TESTS[i][0].test(v))})}
 function mailOk(m){return m.length<=254&&/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(m)}
-function pvw(){$('#pv').innerHTML=(ED.img||[]).map(function(u,i){return'<div><img src="'+u+'" alt=""><button type="button" aria-label="Retirer" onclick="ED.img.splice('+i+',1);pvw()">×</button></div>'}).join('')}
+function pvw(){$('#pv').innerHTML=(ED.img||[]).map(function(u,i){return'<div><img src="'+u+'" alt="Produit" loading="lazy" decoding="async"><button type="button" aria-label="Retirer" onclick="ED.img.splice('+i+',1);pvw()">×</button></div>'}).join('')}
 function ph(inp){Array.prototype.forEach.call(inp.files,function(f){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ED.img.push(c.toDataURL('image/jpeg',.72));pvw()};i.src=r.result};r.readAsDataURL(f)})}
 var PRE={"ITLW ARMLESS": {"c": "tank", "p": 36209, "st": 2, "sz": ["M", "L", "XL"], "d": "Unrestricted. Undeniable. Oversized, wide-cut armholes, an elongated hem and lightweight slub cotton that gets better with every wear.\nFit: relaxed tank. Camo pattern with maple leaves and tree trunks. “I” design at the back, ribbed neckline.\nCare: machine wash cold, tumble dry, do not bleach.\nModel is 1.78 m and wears size M.\nDelivery: Europe 2-3 days, Africa 5-8 days, America 8-12 days.\nMade in: France.", "df": "Sans contrainte. Indéniable. Coupe oversize, larges emmanchures, ourlet allongé et coton flammé léger qui s’embellit avec le temps.\nCoupe : débardeur ample. Camouflage à feuilles d’érable et troncs d’arbres. Motif « I » au dos, encolure côtelée.\nEntretien : lavage à froid, sèche-linge possible, pas de javel.\nLe mannequin mesure 1,78 m et porte la taille M.\nLivraison : Europe 2 à 3 jours, Afrique 5 à 8 jours, Amérique 8 à 12 jours.\nOrigine : France."}, "ITLW CROP TOP": {"c": "crop", "p": 36209, "st": 3, "sz": ["XS", "S", "M"], "d": "Short in length. Long in presence. Structured hem and boxy crop silhouette. Worn solo or layered, it speaks before you do.\nFit: cropped boxy, sleeveless. Pink ITALAWA design at the front, “I” at the back, ribbed crewneck.\nCare: machine wash cold, lay flat to dry, do not iron directly on print.\nModel is 1.62 m, 70 kg, and wears size S.\nDelivery: Europe 2-3 days, Africa 5-8 days, America 8-12 days.\nMade in: France.", "df": "Court en longueur, grand en présence. Ourlet structuré et coupe courte et droite. Seul ou superposé, il parle avant toi.\nCoupe : courte et droite, sans manches. Motif ITALAWA rose devant, « I » au dos, col rond côtelé.\nEntretien : lavage à froid, séchage à plat, ne pas repasser sur l’imprimé.\nLe mannequin mesure 1,62 m, pèse 70 kg et porte la taille S.\nLivraison : Europe 2 à 3 jours, Afrique 5 à 8 jours, Amérique 8 à 12 jours.\nOrigine : France."}, "ITLW 6-PANELS CAP": {"c": "cap", "p": 36209, "st": 0, "sz": ["Unique"], "d": "A structured cap built for movement and designed for presence. Adjustable strap: fits how you need it, goes wherever you go.\nStructured 6-panel, one size fits most. Embroidered ITALAWA front badge, “I” at the back, pre-curved brim.\nFabric: 100% brushed cotton twill.\nCare: spot clean only, do not machine wash.\nDelivery: Europe 2-3 days, Africa 5-8 days, America 8-12 days.\nMade in: France.", "df": "Une casquette structurée, faite pour bouger et pour se faire remarquer. Sangle réglable : elle s’ajuste et te suit partout.\n6 panneaux, taille unique. Badge ITALAWA brodé devant, « I » brodé derrière, visière précourbée.\nMatière : 100 % sergé de coton brossé.\nEntretien : nettoyage localisé, pas de machine.\nLivraison : Europe 2 à 3 jours, Afrique 5 à 8 jours, Amérique 8 à 12 jours.\nOrigine : France."}};
 function red(){var on=$('#rd').checked;$('#ppl').hidden=!on;$('#pp').value=on&&$('#p').value?Math.round($('#p').value*.8):''}
@@ -392,14 +412,27 @@ $('#mb').onclick=function(){$('#nv').classList.toggle('on')};$('#nv').onclick=fu
 
 if($('#nf'))$('#nf').onsubmit=function(e){e.preventDefault();splash();$('#nk').textContent=L('Thank you, you are subscribed.','Merci, tu es inscrit·e.');this.reset()};
 function deep(){var m=location.hash.match(/^#p(\d+)$/);if(m&&pid(+m[1]))openP(+m[1])}
-function route(){var a=location.hash=='#admin';document.body.dataset.v=a?'a':'c';if(a)adm()}
-addEventListener('hashchange',function(){route();if(location.hash!='#admin')ui()});route();ui();deep();
+function route(){
+ document.body.dataset.v='c';
+ var pages={
+  home:[$('.hero'),$('.slogan')],
+  about:[$('#about')],
+  new:[$('#new')],
+  shop:[$('.cats').closest('section'),$('#shop'),$('.trio').closest('section')],
+  events:[$('#events'),$('.faq')],
+  contact:[$('#contact')]
+ };
+ var key=(location.hash||'#top').slice(1),page=key.charAt(0)=='p'?'shop':(pages[key]?key:'home');
+ Object.keys(pages).forEach(function(k){pages[k].forEach(function(el){if(el)el.hidden=k!=page})});
+}
+addEventListener('hashchange',function(){route();if(location.hash!='#admin')ui();window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})});route();ui();deep();
+(function(){var b=document.getElementById('toTop');if(!b)return;function vis(){b.style.display=(window.scrollY>600)?'flex':'none'}window.addEventListener('scroll',vis,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})});vis()})();
 /* ---------- Animation ITALAWA ---------- */
 var spT;
 function splash(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var e=$('#sp');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(spT);spT=setTimeout(function(){e.classList.remove('on')},1100)}
 document.querySelector('.hero>.lnk').addEventListener('click',splash);
 $('#go').onclick=function(){if(!so)$('#sb').click();$('#intro').classList.add('off')};
-if(location.hash=='#admin')$('#intro').classList.add('off');
+
 /* ---------- Titre et logo toujours sur une ligne ---------- */
 function fit(el,max,avail){if(!el||avail<=0)return;var z=max;el.style.fontSize=z+'px';while(z>12&&el.scrollWidth>avail){z-=1;el.style.fontSize=z+'px'}}
 function fitAll(){var h=$('.hero'),W=document.documentElement.clientWidth;if(!W||!$('header').clientWidth)return;fit($('.intro h1'),130,Math.min(W*.86,760));if(!h)return;

@@ -1,0 +1,12 @@
+{
+  "id": "./admin.html",
+  "name": "Italawa Administration",
+  "short_name": "Italawa Admin",
+  "description": "Gestion priv?e de la boutique Italawa",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4ef",
+  "theme_color": "#202b24",
+  "icons": [{"src":"admin-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
